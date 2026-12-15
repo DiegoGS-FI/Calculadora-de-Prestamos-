@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Préstamos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1>Control de Préstamos</h1>
+      <p>Proyección de interés simple mes a mes</p>
+    </header>
+
+    <!-- Tarjeta 1: Formulario de entrada -->
+    <section class="card">
+      <form id="loan-form">
+        <div class="form-group">
+          <label for="client-name">Nombre de la persona</label>
+          <input type="text" id="client-name" placeholder="Ej. Carlos Pérez" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="loan-amount">Cantidad prestada ($)</label>
+            <input type="number" id="loan-amount" inputmode="decimal" step="0.01" min="1" placeholder="Ej. 5000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="interest-rate">Interés mensual (%)</label>
+            <input type="number" id="interest-rate" inputmode="decimal" step="0.1" min="0.1" placeholder="Ej. 10" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="months-count">¿A cuántos meses quieres ver el cálculo?</label>
+          <input type="number" id="months-count" inputmode="numeric" min="1" max="60" value="6" required>
+        </div>
+
+        <button type="submit" class="btn-primary">Calcular y Guardar</button>
+      </form>
+    </section>
+
+    <!-- Tarjeta 2: Resultados y tabla -->
+    <section id="results-section" class="card hidden">
+      <!-- Esta caja es la que se convertirá en imagen -->
+      <div id="capture-area" class="capture-box">
+        <div class="result-header">
+          <div>
+            <span class="badge">Interés Simple</span>
+            <h2 id="res-client-name">Nombre del Cliente</h2>
+          </div>
+          <span id="res-rate-badge" class="rate-pill">0% mensual</span>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <small>Deuda inicial</small>
+            <strong id="res-principal">$0.00</strong>
+          </div>
+          <div class="summary-item">
+            <small>Interés / mes</small>
+            <strong id="res-monthly-interest">$0.00</strong>
+          </div>
+          <div class="summary-item highlight">
+            <small>Total final</small>
+            <strong id="res-total-amount">$0.00</strong>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Mes</th>
+                <th>Interés (+)</th>
+                <th>Total Acumulado</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-body">
+              <!-- JavaScript llenará estas filas automáticamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Botones para compartir (quedan fuera de la imagen) -->
+      <div class="action-buttons">
+        <button type="button" id="btn-copy" class="btn-secondary">Copiar resumen</button>
+        <button type="button" id="btn-image" class="btn-outline">Guardar imagen</button>
+      </div>
+    </section>
+
+    <!-- Tarjeta 3: Historial guardado en el celular -->
+    <section id="history-section" class="card hidden">
+      <div class="history-header">
+        <h3>Préstamos guardados</h3>
+        <small>Se conservan en este dispositivo</small>
+      </div>
+      <ul id="saved-loans-list" class="saved-list">
+        <!-- JavaScript mostrará aquí los registros guardados -->
+      </ul>
+    </section>
+  </main>
+
+  <!-- Librería ligera para generar la imagen tipo captura -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- Nuestro archivo de lógica -->
+  <script src="app.js"></script>
+</body>
+</html>
